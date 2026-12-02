@@ -20,6 +20,9 @@ function main(): void {
   if (line.length > 140) {
     throw new Error(`pitch too long: ${line.length} chars`);
   }
+  if (line.includes("\n") || line !== line.trim()) {
+    throw new Error("pitch must be a single clean line");
+  }
   const dest = join("/", "output", "entry.txt");
   mkdirSync(join("/", "output"), { recursive: true });
   writeFileSync(dest, line, "utf8");
